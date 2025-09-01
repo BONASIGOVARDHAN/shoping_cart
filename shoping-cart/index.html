@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    .product { border: 1px solid #ddd; padding: 10px; margin: 10px 0; display: flex; justify-content: space-between; }
+    .cart-summary { background: #f5f5f5; padding: 15px; margin-top: 20px; }
+    button { cursor: pointer; padding: 5px 10px; }
+    .hidden { display: none; }
+    input { display: block; margin: 8px 0; padding: 6px; width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Smart Shopping Cart</h1>
+
+  <!-- Product Catalog -->
+  <div id="product-catalog">
+    <h2>Available Products</h2>
+  </div>
+
+  <!-- Cart -->
+  <div id="shopping-cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+      <p id="empty-cart-message">Your cart is empty</p>
+    </div>
+    <div id="cart-summary" class="cart-summary hidden">
+      <h3>Order Summary</h3>
+      <p>Subtotal: $<span id="subtotal">0.00</span></p>
+      <p>Discount: $<span id="discount">0.00</span></p>
+      <p>Tax: $<span id="tax">0.00</span></p>
+      <p><strong>Total: $<span id="total">0.00</span></strong></p>
+      <div>
+        <label for="promo-code">Promo Code:</label>
+        <input type="text" id="promo-code">
+        <button id="apply-promo">Apply</button>
+      </div>
+      <button id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Shipping Info -->
+  <div id="shipping-section" class="hidden">
+    <h2>Shipping Information</h2>
+    <label for="full-name">Full Name:</label>
+    <input type="text" id="full-name">
+
+    <label for="address">Address:</label>
+    <input type="text" id="address">
+
+    <label for="city">City:</label>
+    <input type="text" id="city">
+
+    <label for="state">State:</label>
+    <input type="text" id="state">
+
+    <label for="zip">Zip Code:</label>
+    <input type="text" id="zip">
+
+    <!-- FIX: id is now shipping-continue -->
+    <button id="shipping-continue">Continue to Payment</button>
+  </div>
+
+  <!-- Payment Info -->
+  <div id="payment-section" class="hidden">
+    <h2>Payment Information</h2>
+    <label for="card-number">Card Number:</label>
+    <input type="text" id="card-number">
+
+    <label for="expiry">Expiry:</label>
+    <input type="text" id="expiry">
+
+    <label for="cvv">CVV:</label>
+    <input type="text" id="cvv">
+
+    <button id="place-order-button">Place Order</button>
+  </div>
+
+  <!-- Receipt -->
+  <div id="receipt" class="hidden">
+    <h2>Receipt</h2>
+    <div id="receipt-content"></div>
+    <button id="new-order-btn">Start New Order</button>
+  </div>
+
+  <script src="shoppingCart.js"></script>
+</body>
+</html>
